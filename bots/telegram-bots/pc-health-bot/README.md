@@ -10,7 +10,7 @@
 * **python-telegram-bot 22.8**
 * **python-dotenv 1.2.2**
 * **psutil 7.2.2**
-* **APScheduler 7.2.2**
+* **APScheduler 3.11.3
 
 ## Available commands:
 * `/start`: Verifies authentication and welcomes the user.
