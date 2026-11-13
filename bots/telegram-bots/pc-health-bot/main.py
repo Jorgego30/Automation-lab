@@ -42,8 +42,6 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await handlers.network(update, context)
         elif query.data == '/top_processes':
             await handlers.top_processes(update, context)
-        elif query.data == '/check:thresholds':
-            await handlers.check_thresholds(context)
         else:
             logger.warning(f"Callback data no recognized: {query.data}")
     except Exception as e:
