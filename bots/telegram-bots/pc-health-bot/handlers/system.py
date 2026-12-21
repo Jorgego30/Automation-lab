@@ -49,7 +49,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     try:
         # Response to autorize user
-        await context.bot.send_message(text=welcome, chat_id=update.effective_chat.id, parse_mode="Markdown", reply_markup=reply_markup)
+        await context.bot.send_message(text=welcome, chat_id=update.effective_chat.id, reply_markup=reply_markup)
     except Exception as e:
         logger.error(f"Error executing /start: {e}")
 

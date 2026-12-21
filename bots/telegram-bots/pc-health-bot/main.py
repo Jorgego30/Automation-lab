@@ -8,11 +8,11 @@ from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandle
 from telegram.request import HTTPXRequest
 import socket
 
-# Force IPv4 resolution in global Python level 
+# Force IPv4 resolution in glbal Python level
 _old_getaddrinfo = socket.getaddrinfo
-def _only_ipv4_getaddrinfo(*args, **kwargs):
-    kwargs['family'] = socket.AF_INET
-    return _old_getaddrinfo(*args, **kwargs)
+
+def _only_ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    return _old_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
 
 socket.getaddrinfo = _only_ipv4_getaddrinfo
 
@@ -76,6 +76,8 @@ if __name__ == '__main__':
     application.add_handler(CommandHandler('uptime', handlers.uptime))
     application.add_handler(CommandHandler('network', handlers.network))
     application.add_handler(CommandHandler('top_processes', handlers.top_processes))
+
+    application.add_error_handler(handlers.error_handler)
 
     # Launch bot in polling mode
     logger.info("Bot running. Kill it with Ctrl+C")
