@@ -7,13 +7,12 @@ from logger import logger
 from config import TOKEN, ALLOWED_ID
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes 
+from .auth import authorized
+
+@authorized
 
 # Start function creation
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Security filter
-    if not update.effective_chat or update.effective_chat.id != ALLOWED_ID:
-        logging.warning(f"Access denied.")
-        return
     
     # Second security filter
     if not update.effective_user:
@@ -48,23 +47,28 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     reply_markup = InlineKeyboardMarkup(keyboard)
 
     try:
+        chat = update.effective_chat
+        if chat is None:
+            return 
+        
         # Response to autorize user
-        await context.bot.send_message(text=welcome, chat_id=update.effective_chat.id, reply_markup=reply_markup)
+        await context.bot.send_message(text=welcome, chat_id=chat.id, reply_markup=reply_markup)
     except Exception as e:
         logger.error(f"Error executing /start: {e}")
 
+@authorized
+
 # Start function creation
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Security filter
-    if not update.effective_chat or update.effective_chat.id != ALLOWED_ID:
-        logging.warning(f"Access denied.")
-        return
-
     user_id = update.effective_user.id if update.effective_user else "Unkown"
 
     try:
+        chat = update.effective_chat
+        if chat is None:
+            return 
+
         # Send "typing" accion
-        await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
+        await context.bot.send_chat_action(chat_id=chat.id, action="typing")
 
         # Psutil variables
         # Cpu use in percentage
@@ -84,23 +88,25 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
         # Sending status message
-        await context.bot.send_message(text=status_report,  chat_id=update.effective_chat.id, parse_mode="Markdown")
+        await context.bot.send_message(text=status_report,  chat_id=chat.id, parse_mode="Markdown")
         logger.info(f"Status sent correctly to {user_id}")
 
     except Exception as e:
         logger.error(f"Error executing /status: {e}")
 
+@authorized
+
 # Uptime function creation
 async def uptime(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Security filter
-    if not update.effective_chat or update.effective_chat.id != ALLOWED_ID:
-        return
-
     user_id = update.effective_user.id if update.effective_user else "Unkown"
 
     try:            
+        chat = update.effective_chat
+        if chat is None:
+            return 
+
         # Send "typing" accion
-        await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
+        await context.bot.send_chat_action(chat_id=chat.id, action="typing")
 
         # Last time you turn on your computer
         boot_time = datetime.datetime.fromtimestamp(psutil.boot_time()).strftime("%Y-%m-%d %H:%M:%S")
@@ -131,6 +137,6 @@ async def uptime(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
         # Send the message
-        await context.bot.send_message(text=uptime_report,chat_id=update.effective_chat.id, parse_mode="Markdown")
+        await context.bot.send_message(text=uptime_report,chat_id=chat.id, parse_mode="Markdown")
     except Exception as e:
         logger.error(f"Error executing /uptime: {e}")

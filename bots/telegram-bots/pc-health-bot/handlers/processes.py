@@ -5,20 +5,23 @@ from logger import logger
 from config import ALLOWED_ID
 from telegram import Update
 from telegram.ext import ContextTypes 
+from .auth import authorized
+
+@authorized
 
 # Top process function creation to read the top processes in your cpu
 async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unkown"
-    # Security filter
-    if not update.effective_chat or update.effective_chat.id != ALLOWED_ID:
-        logger.warning(f"Denied access to /top_processes to the ID from user: {user_id}")
-        return
-
+    
     logger.info(f"Command /top_processes requested by user: {user_id}")
 
     try:
+        chat = update.effective_chat
+        if chat is None:
+            return 
+            
         # Send "typing" accion
-        await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")   
+        await context.bot.send_chat_action(chat_id=chat.id, action="typing")   
 
         # First read to not receive 0 in the first query
         # Create the list to the first read
@@ -69,7 +72,7 @@ async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
             report += f"`PID: {pid:<6} | CPU: {cpu:>5.1f}% | {name}`\n"
 
         # Send the message
-        await context.bot.send_message(text=report,chat_id=update.effective_chat.id, parse_mode="Markdown")
+        await context.bot.send_message(text=report,chat_id=chat.id, parse_mode="Markdown")
         logger.info(f"top_processes sent correctly to {user_id}")
 
     except Exception as e:

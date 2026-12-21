@@ -5,21 +5,23 @@ from logger import logger
 from config import ALLOWED_ID
 from telegram import Update
 from telegram.ext import ContextTypes 
+from .auth import authorized
+
+@authorized
 
 # Network function creation
 async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unkown"
 
-    # Security filter
-    if not update.effective_chat or update.effective_chat.id != ALLOWED_ID:
-        logger.warning(f"Access denied to /network to user: {user_id}")
-        return
-
     logger.info(f"Command /network solicitate by user: {user_id}")
 
     try:
+        chat = update.effective_chat
+        if chat is None:
+            return 
+        
         # Send "typing" accion
-        await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
+        await context.bot.send_chat_action(chat_id=chat.id, action="typing")
 
         # Take bytes sent by your computer
         bytes_sent = psutil.net_io_counters().bytes_sent
@@ -55,7 +57,7 @@ async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
         # Send the message
-        await context.bot.send_message(text=data,chat_id=update.effective_chat.id, parse_mode="Markdown")
+        await context.bot.send_message(text=data,chat_id=chat.id, parse_mode="Markdown")
         logger.info(f"Red metrics send to {user_id}")
 
     # Send log of errors

@@ -16,6 +16,8 @@ def _only_ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
 
 socket.getaddrinfo = _only_ipv4_getaddrinfo
 
+@handlers.authorized
+
 # Create button handler function to display all commands
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
