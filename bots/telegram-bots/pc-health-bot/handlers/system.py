@@ -2,9 +2,7 @@
 import psutil
 import datetime
 import time
-import logging
 from logger import logger
-from config import TOKEN, ALLOWED_ID
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes 
 from .auth import authorized
@@ -24,7 +22,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         user_name = update.effective_user.username
 
-    user_id = update.effective_user.id if update.effective_user else "Unkown"
+    user_id = update.effective_user.id if update.effective_user else "Unknown"
 
     logger.info(f"Command /start solicitate by user: {user_id}")
 
@@ -60,7 +58,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # Start function creation
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id if update.effective_user else "Unkown"
+    user_id = update.effective_user.id if update.effective_user else "Unknown"
 
     try:
         chat = update.effective_chat
@@ -98,7 +96,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 # Uptime function creation
 async def uptime(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id if update.effective_user else "Unkown"
+    user_id = update.effective_user.id if update.effective_user else "Unknown"
 
     try:            
         chat = update.effective_chat

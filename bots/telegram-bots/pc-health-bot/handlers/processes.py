@@ -11,7 +11,7 @@ from .auth import authorized
 
 # Top process function creation to read the top processes in your cpu
 async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id if update.effective_user else "Unkown"
+    user_id = update.effective_user.id if update.effective_user else "Unknown"
     
     logger.info(f"Command /top_processes requested by user: {user_id}")
 

@@ -28,3 +28,18 @@ elif ALLOWED_ID == 0:
 else:
     # Log to register a correct TOKEN in .env
     logger.info("Configuration correctly from .env")
+
+# Read a number from .env, or use the default if it isn't valid
+def get_number(name, default, cast=float):
+    value = os.getenv(name, default)
+    try:
+        return cast(value)
+    except ValueError:
+        logger.warning(f"{name} value in .env isn't valid, using {default}")
+        return default
+
+# Alert settings
+CPU_THRESHOLD = get_number("CPU_THRESHOLD", 90.0)
+RAM_THRESHOLD = get_number("RAM_THRESHOLD", 90.0)
+DISK_THRESHOLD = get_number("DISK_THRESHOLD", 90.0)
+CHECK_INTERVAL = get_number("CHECK_INTERVAL", 10, int)

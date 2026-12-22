@@ -1,14 +1,8 @@
 # Add principal libraries
 import psutil
-import time
 from logger import logger
-from config import ALLOWED_ID
+from config import ALLOWED_ID, CPU_THRESHOLD, RAM_THRESHOLD, DISK_THRESHOLD
 from telegram.ext import ContextTypes
-
-# Alert values
-CPU_THRESHOLD = 90.0
-RAM_THRESHOLD = 90.0
-DISK_THRESHOLD = 90.0
 
 # Alert flags configuration
 ALERT_STATE = {

@@ -1,7 +1,7 @@
 # Add principal libraries 
 import handlers
 from logger import logger
-from config import TOKEN
+from config import TOKEN, CHECK_INTERVAL
 from telegram import Update
 from telegram.ext import ContextTypes 
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler
@@ -31,7 +31,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
 
     # Check and save user id for messages
-    user_id = update.effective_user.id if update.effective_user else "Unkown"
+    user_id = update.effective_user.id if update.effective_user else "Unknown"
     logger.info(f"Button press: '{query.data}' by user {user_id}")
 
     try:
@@ -67,7 +67,7 @@ if __name__ == '__main__':
     # Start alerts messages
     if application.job_queue:
         logger.info("Configurating JobQueue to check alerts")
-        application.job_queue.run_repeating(handlers.check_thresholds, interval=10,first=3)
+        application.job_queue.run_repeating(handlers.check_thresholds, interval=CHECK_INTERVAL,first=3)
     else:
         logger.warning("JobQueue not available")
         

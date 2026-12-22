@@ -15,7 +15,7 @@ def get_public_ip():
 @authorized
 # Network function creation
 async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id if update.effective_user else "Unkown"
+    user_id = update.effective_user.id if update.effective_user else "Unknown"
 
     logger.info(f"Command /network solicitate by user: {user_id}")
 
