@@ -72,7 +72,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         # Psutil variables
         # Cpu use in percentage
-        cpu_use = psutil.cpu_percent(interval=1)
+        cpu_use = psutil.cpu_percent(interval=None)
         # Ram use in percentage
         ram_use = psutil.virtual_memory().percent
         # Disk use in percentage

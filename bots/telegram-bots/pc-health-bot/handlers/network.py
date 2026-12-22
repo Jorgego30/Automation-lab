@@ -1,5 +1,6 @@
 # Add principal libraries
 import psutil
+import asyncio
 import urllib.request
 from logger import logger
 from config import ALLOWED_ID
@@ -7,8 +8,11 @@ from telegram import Update
 from telegram.ext import ContextTypes 
 from .auth import authorized
 
-@authorized
+def get_public_ip():
+    with urllib.request.urlopen("https://api.ipify.org/", timeout=3) as response:
+        return response.read().decode("utf-8")
 
+@authorized
 # Network function creation
 async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unkown"
@@ -43,7 +47,7 @@ async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         # Obtain your public ip checking if you can connect to the API 
         try:
-            public_IP = urllib.request.urlopen("https://api.ipify.org/", timeout=3).read().decode('utf-8')
+            public_IP = await asyncio.to_thread(get_public_ip)
         # Launch an error if you can't connect to the API
         except Exception as e:
             logger.warning(f"Error fetching public IP: {e}") 
