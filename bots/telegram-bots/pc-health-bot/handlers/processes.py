@@ -2,7 +2,6 @@
 import asyncio
 import psutil
 from logger import logger
-from config import ALLOWED_ID
 from telegram import Update
 from telegram.ext import ContextTypes 
 from .auth import authorized
