@@ -1,7 +1,7 @@
 # Add principal libraries
 import psutil
 from logger import logger
-from config import ALLOWED_ID, CPU_THRESHOLD, RAM_THRESHOLD, DISK_THRESHOLD
+from config import ALLOWED_ID, CPU_THRESHOLD, RAM_THRESHOLD, DISK_THRESHOLD, DISK_PATH
 from telegram.ext import ContextTypes
 
 # Alert flags configuration
@@ -20,7 +20,7 @@ async def check_thresholds(context: ContextTypes.DEFAULT_TYPE):
         # Ram use in percentage
         ram_use = psutil.virtual_memory().percent
         # Disk use in percentage
-        disk_use = psutil.disk_usage('/').percent
+        disk_use = psutil.disk_usage(DISK_PATH).percent
 
         # CPU alert configuration 
         if cpu_use >= CPU_THRESHOLD:

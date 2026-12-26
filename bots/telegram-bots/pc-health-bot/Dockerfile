@@ -15,5 +15,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of pc-health-bot code
 COPY . .
 
+# Run as a non-root user that can write bot.log in /app
+RUN useradd -m bot && chown -R bot:bot /app
+USER bot
+
 # Starts the bot
 CMD ["python", "main.py"]

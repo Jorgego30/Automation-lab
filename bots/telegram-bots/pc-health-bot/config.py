@@ -43,3 +43,6 @@ CPU_THRESHOLD = get_number("CPU_THRESHOLD", 90.0)
 RAM_THRESHOLD = get_number("RAM_THRESHOLD", 90.0)
 DISK_THRESHOLD = get_number("DISK_THRESHOLD", 90.0)
 CHECK_INTERVAL = get_number("CHECK_INTERVAL", 10, int)
+
+# Disk to measure: "/" in local, "/host" in Docker
+DISK_PATH = os.getenv("DISK_PATH") or "/"

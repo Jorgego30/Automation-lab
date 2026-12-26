@@ -2,6 +2,7 @@
 import psutil
 import datetime
 import time
+from config import DISK_PATH
 from logger import logger
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes 
@@ -74,7 +75,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
         # Ram use in percentage
         ram_use = psutil.virtual_memory().percent
         # Disk use in percentage
-        disk_use = psutil.disk_usage('/').percent
+        disk_use = psutil.disk_usage(DISK_PATH).percent
 
         # Status report message
         status_report = (
