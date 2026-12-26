@@ -1,4 +1,4 @@
-# Add princpial libraries
+# Add principal libraries
 import os
 from logger import logger
 from dotenv import load_dotenv

@@ -8,9 +8,9 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes 
 from .auth import authorized
 
-@authorized
 
-# Start function creation
+# /start: send the welcome message and list the commands
+@authorized
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     # Second security filter
@@ -25,7 +25,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     user_id = update.effective_user.id if update.effective_user else "Unknown"
 
-    logger.info(f"Command /start solicitate by user: {user_id}")
+    logger.info(f"Command /start requested by user: {user_id}")
 
     # Create the welcome message
     welcome = f"👋 Hello, {user_name}! I'm your System Health bot. Use /status to check server status."
@@ -55,9 +55,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         logger.error(f"Error executing /start: {e}")
 
+# /status: show CPU, RAM and disk usage
 @authorized
-
-# Start function creation
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unknown"
 
@@ -66,7 +65,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if chat is None:
             return 
 
-        # Send "typing" accion
+        # Send "typing" action
         await context.bot.send_chat_action(chat_id=chat.id, action="typing")
 
         # Psutil variables
@@ -93,9 +92,9 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         logger.error(f"Error executing /status: {e}")
 
-@authorized
 
-# Uptime function creation
+# /uptime: show when the PC booted and how long it has been on
+@authorized
 async def uptime(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unknown"
 
@@ -104,7 +103,7 @@ async def uptime(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if chat is None:
             return 
 
-        # Send "typing" accion
+        # Send "typing" action
         await context.bot.send_chat_action(chat_id=chat.id, action="typing")
 
         # Last time you turn on your computer
@@ -137,5 +136,7 @@ async def uptime(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         # Send the message
         await context.bot.send_message(text=uptime_report,chat_id=chat.id, parse_mode="Markdown")
+
+    # Send log of errors
     except Exception as e:
         logger.error(f"Error executing /uptime: {e}")

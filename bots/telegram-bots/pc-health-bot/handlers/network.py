@@ -4,32 +4,33 @@ import asyncio
 import urllib.request
 from logger import logger
 from telegram import Update
-from telegram.ext import ContextTypes 
+from telegram.ext import ContextTypes
 from .auth import authorized
 
+# Get the public IP from ipify. Blocking: call it with asyncio.to_thread
 def get_public_ip():
     with urllib.request.urlopen("https://api.ipify.org/", timeout=3) as response:
         return response.read().decode("utf-8")
 
+# /network: show network info and public IP
 @authorized
-# Network function creation
 async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unknown"
 
-    logger.info(f"Command /network solicitate by user: {user_id}")
+    logger.info(f"Command /network requested by user: {user_id}")
 
     try:
         chat = update.effective_chat
         if chat is None:
-            return 
-        
-        # Send "typing" accion
+            return
+
+        # Send "typing" action
         await context.bot.send_chat_action(chat_id=chat.id, action="typing")
 
         # Take bytes sent by your computer
         bytes_sent = psutil.net_io_counters().bytes_sent
-        
-        # Take bytes receive by your computer 
+
+        # Take bytes receive by your computer
         bytes_recv = psutil.net_io_counters().bytes_recv
 
         # Conversion of bytes sented to kilobytes
@@ -44,12 +45,12 @@ async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
         # Conversion of kilobytes received to megabytes
         final_megabytes_recv = kb_recv/1024
 
-        # Obtain your public ip checking if you can connect to the API 
+        # Obtain your public ip checking if you can connect to the API
         try:
             public_IP = await asyncio.to_thread(get_public_ip)
-        # Launch an error if you can't connect to the API
+        # Catch an error if you can't connect to the API
         except Exception as e:
-            logger.warning(f"Error fetching public IP: {e}") 
+            logger.warning(f"Error fetching public IP: {e}")
             public_IP = "Unavailable (Connection Error)"
 
         # Create the parse message to send
@@ -61,7 +62,7 @@ async def network(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         # Send the message
         await context.bot.send_message(text=data,chat_id=chat.id, parse_mode="Markdown")
-        logger.info(f"Red metrics send to {user_id}")
+        logger.info(f"Network metrics sent to {user_id}")
 
     # Send log of errors
     except Exception as e:

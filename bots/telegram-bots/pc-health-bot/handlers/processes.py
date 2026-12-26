@@ -6,9 +6,8 @@ from telegram import Update
 from telegram.ext import ContextTypes 
 from .auth import authorized
 
+# /top_processes: list the 5 processes using the most CPU
 @authorized
-
-# Top process function creation to read the top processes in your cpu
 async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id if update.effective_user else "Unknown"
     
@@ -19,7 +18,7 @@ async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if chat is None:
             return 
             
-        # Send "typing" accion
+        # Send "typing" action
         await context.bot.send_chat_action(chat_id=chat.id, action="typing")   
 
         # First read to not receive 0 in the first query
@@ -74,5 +73,6 @@ async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await context.bot.send_message(text=report,chat_id=chat.id, parse_mode="Markdown")
         logger.info(f"top_processes sent correctly to {user_id}")
 
+    # Send log of errors
     except Exception as e:
         logger.error(f"Error obtaining or sending top_processes: {e}")

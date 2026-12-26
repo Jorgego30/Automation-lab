@@ -11,7 +11,7 @@ ALERT_STATE = {
     'disk' : {'active': False}
 }
 
-# Start function creation
+# Alert function creation
 async def check_thresholds(context: ContextTypes.DEFAULT_TYPE):
     try:    
         # Psutil variables
@@ -38,6 +38,7 @@ async def check_thresholds(context: ContextTypes.DEFAULT_TYPE):
                 ALERT_STATE['cpu']['active'] = False
                 logger.info(f"Solve alert: CPU use {cpu_use}%")
 
+        # RAM alert configuration 
         if ram_use >= RAM_THRESHOLD:
             if not ALERT_STATE['ram']['active']:
                 ram_alert = f"HIGH RAM USAGE: {ram_use}%\nCheck your processes and kill the most expensive"
@@ -50,6 +51,7 @@ async def check_thresholds(context: ContextTypes.DEFAULT_TYPE):
             ALERT_STATE['ram']['active'] = False
             logger.info(f"Solve alert: RAM use {ram_use}%")
 
+        # Disk alert configuration 
         if disk_use >= DISK_THRESHOLD:
             if not ALERT_STATE['disk']['active']:
                 disk_alert = f"LOW DISK SPACE: {disk_use}%\nCheck your disk usage and try to liberate some space"
@@ -62,5 +64,6 @@ async def check_thresholds(context: ContextTypes.DEFAULT_TYPE):
             ALERT_STATE['disk']['active'] = False
             logger.info(f"Solve alert: Disk space {disk_use}%")
 
+    # Send log of errors
     except Exception as e:
         logger.error(f"Error during system threshold check: {e}")

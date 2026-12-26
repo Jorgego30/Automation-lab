@@ -8,7 +8,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandle
 from telegram.request import HTTPXRequest
 import socket
 
-# Force IPv4 resolution in glbal Python level
+# Force IPv4 resolution in global Python level
 _old_getaddrinfo = socket.getaddrinfo
 
 def _only_ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
@@ -16,9 +16,8 @@ def _only_ipv4_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
 
 socket.getaddrinfo = _only_ipv4_getaddrinfo
 
+# Inline buttons: run the command that matches the pressed button
 @handlers.authorized
-
-# Create button handler function to display all commands
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
 
@@ -50,7 +49,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             logger.error(f"Error touching button {query.data}: {e}", exc_info=True)
 
 if __name__ == '__main__':
-    # Configuración de red para el cliente HTTPX de Telegram
+    # Network timeouts for the Telegram HTTPX client
     request_config = HTTPXRequest(
         connect_timeout=20.0,
         read_timeout=20.0
