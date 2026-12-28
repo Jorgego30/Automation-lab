@@ -7,11 +7,13 @@ services:
       - .env
     # Necessary for psutil to measure the CPU/RAM and real process of physical machine/host
     pid: host
-    # Necessary for network.oy measure network interfaces of machine (Including Tailscale)
+    # Necessary for network.py measure network interfaces of machine (Including Tailscale)
     network_mode: host
     environment:
       # Path used to measure the host disk
       - DISK_PATH=/host
+      # Set timezone
+      - TZ=Europe/Madrid
     volumes:
       # Host root in read-only mode to measure the real disk
       - /:/host:ro

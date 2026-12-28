@@ -16,7 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Run as a non-root user that can write bot.log in /app
-RUN useradd -m bot && chown -R bot:bot /app
+RUN useradd -m -u 10001 bot && chown -R bot:bot /app
 USER bot
 
 # Starts the bot
