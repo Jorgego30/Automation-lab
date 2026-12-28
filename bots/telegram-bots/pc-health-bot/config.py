@@ -23,6 +23,7 @@ except ValueError:
 # Check if the TOKEN in the config file is valid
 if TOKEN == "0" or not TOKEN:
     logger.error("TELEGRAM_TOKEN isn't defined or is invalid in .env file")
+    raise SystemExit(1)
 elif ALLOWED_ID == 0:
     logger.warning("TELEGRAM_CHAT_ID isn't defined or is invalid in .env file")
 else:

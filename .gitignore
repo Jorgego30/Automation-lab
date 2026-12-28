@@ -219,3 +219,6 @@ __marimo__/
 
 # Obsidian
 .obsidian
+
+# Logs
+*.log.*
