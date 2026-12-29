@@ -25,7 +25,7 @@ async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
         # Create the list to the first read
         active_procs = [] 
 
-        # Read all processes iterationes of pids and names to catch all processes in your cpu
+        # Read all processes iterations of pids and names to catch all processes in your cpu
         for p in psutil.process_iter(['pid', 'name']):
             try:
                 p.cpu_percent(interval=None)
@@ -40,7 +40,7 @@ async def top_processes(update: Update, context: ContextTypes.DEFAULT_TYPE):
         # Create the list to the last read
         procs = []
 
-        # Read all processes iterationes to publish in the message
+        # Read all processes iterations to publish in the message
         for p in active_procs:
             try:
                 # Read all cpus

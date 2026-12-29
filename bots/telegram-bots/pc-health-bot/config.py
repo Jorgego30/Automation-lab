@@ -17,7 +17,7 @@ try:
     ALLOWED_ID = int(ALLOWED_ID_STR)
 except ValueError:
     # Logs for an exception reading the ID
-    logger.error("TELEGRAM_CHAT_ID valor in .env isn't a correct int")
+    logger.error("TELEGRAM_CHAT_ID value in .env isn't a correct int")
     ALLOWED_ID = 0
 
 # Check if the TOKEN in the config file is valid

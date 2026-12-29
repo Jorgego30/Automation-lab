@@ -44,7 +44,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         elif query.data == '/top_processes':
             await handlers.top_processes(update, context)
         else:
-            logger.warning(f"Callback data no recognized: {query.data}")
+            logger.warning(f"Callback data not recognized: {query.data}")
     except Exception as e:
             logger.error(f"Error touching button {query.data}: {e}", exc_info=True)
 
@@ -65,7 +65,7 @@ if __name__ == '__main__':
 
     # Start alerts messages
     if application.job_queue:
-        logger.info("Configurating JobQueue to check alerts")
+        logger.info("Setting up JobQueue to check alerts")
         application.job_queue.run_repeating(handlers.check_thresholds, interval=CHECK_INTERVAL,first=3)
     else:
         logger.warning("JobQueue not available")

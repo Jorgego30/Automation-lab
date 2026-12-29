@@ -15,7 +15,7 @@ def setup_logger():
         datefmt="%Y-%m-%d %H:%M:%S"
     )
 
-    # Configure the side of file, 5 MB for file, max 3 backups
+    # Configure the size of file, 5 MB for file, max 3 backups
     file_handler = RotatingFileHandler(
         "bot.log", maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8"
     )
@@ -33,7 +33,7 @@ def setup_logger():
     log = logging.getLogger("PCHealthBot")
     log.setLevel(logging.INFO)
 
-    # Check and set handlers when it doesn't exits
+    # Check and set handlers when it doesn't exists
     if not log.handlers:
         log.addHandler(file_handler)
         log.addHandler(console_handler)
